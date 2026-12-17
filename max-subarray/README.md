@@ -1,32 +1,29 @@
-# Maximum Subarray Problem — Divide & Conquer vs. Kadane's Algorithm
+# Maximum Subarray Problem — Java
 
-מימוש והשוואה אמפירית ב-C++ של שני אלגוריתמים למציאת תת-המערך הרציף בעל הסכום המקסימלי (Maximum Subarray Problem):
-1. **הפרד ומשול (Divide and Conquer):** סיבוכיות זמן של $\Theta(n \log n)$ וסיבוכיות מקום של $\Theta(\log n)$.
-2. **אלגוריתם קדאן (Kadane's Algorithm):** סיבוכיות זמן ליניארית של $\Theta(n)$ וסיבוכיות מקום של $\Theta(1)$.
+Comparison and implementation of two algorithms for the Maximum Subarray Problem in Java:
+- **Divide and Conquer** — $\Theta(n \log n)$ time, $\Theta(\log n)$ stack space
+- **Kadane's Algorithm** — $\Theta(n)$ time, $\Theta(1)$ space
 
-שני האלגוריתמים מחזירים את:
-- הסכום המקסימלי
-- אינדקס התחלה (בסיס 0 וגם בסיס 1 בהדפסה)
-- אינדקס סיום (בסיס 0 וגם בסיס 1 בהדפסה)
+Both implementations return the maximum sum along with the 0-based inclusive `[start, end]` indices of the subarray.
 
-## קומפילציה והרצה
+## Complexity
+
+| Algorithm | Time Complexity | Auxiliary Space |
+| :--- | :--- | :--- |
+| Divide and Conquer | $\Theta(n \log n)$ | $\Theta(\log n)$ |
+| Kadane's Algorithm | $\Theta(n)$ | $\Theta(1)$ |
+
+**Recurrence (Divide & Conquer):**
+$$T(n) = 2T(n/2) + \Theta(n) \implies T(n) = \Theta(n \log n)$$
+
+## Run
+
+Requires Java 16+ (uses `record`).
 
 ```bash
-g++ -O2 -std=c++17 main.cpp -o max_subarray
-./max_subarray
+javac MaxSubarray.java
+java MaxSubarray
 ```
 
-## מה התוכנית מריצה?
-1. **בדיקות קצה (Edge Cases):**
-   - מערך שכל איבריו שליליים
-   - מערך שכל איבריו חיוביים
-   - מערך המכיל אפסים בלבד
-   - מערך בגודל 1 (חיובי ושלילי)
-   - מערך שבו כמה תתי-מערכים בעלי אותו סכום מקסימלי
-   - דוגמה מעורבת קלאסית
-2. **ניסוי אמפירי (Benchmark):**
-   - יצירת 10 מערכים אקראיים בטווח `[-100, 100]` עבור כל גודל קלט: $n = 10^2, 10^3, 10^4, 10^5$
-   - מדידת זמן ריצה ממוצע (במיקרו-שניות) עבור כל אלגוריתם וחישוב יחס המהירות (Speedup)
-
-## קישורים ומידע נוסף
-- לתיאור התיאורטי המלא (נוסחת הנסיגה, ניתוח סיבוכיות, ותשובות לשאלות העיוניות) ניתן לעיין בקובץ `REPORT.md`.
+## Included
+- **`MaxSubarray.java`** — Clean implementations, edge-case validation (all-negative, all-positive, zeros, single element, multiple optimal subarrays), and randomized benchmarks for $n = 10^2, 10^3, 10^4, 10^5$.

@@ -18,3 +18,4 @@ bin/
 *.swp
 max_subarray
 *.o
+*.class
